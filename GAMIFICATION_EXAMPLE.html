@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo de Gamificação - diares</title>
+    <style>
+        :root {
+            --bg: #12102a;
+            --surface: #1e1b3a;
+            --surface2: #282450;
+            --accent: #8875ff;
+            --accent-strong: #6c5ce7;
+            --text: #f1eeff;
+            --muted: #9d97c7;
+            --success: #2fc2ad;
+            --warning: #f2c94c;
+            --danger: #ef5350;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--muted);
+            margin: 0 0 12px;
+        }
+
+        /* XP Panel Enhancements */
+        .xp-panel {
+            background: linear-gradient(135deg, var(--surface), var(--surface2));
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 20px rgba(136, 117, 255, 0.3);
+        }
+
+        .xp-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .xp-level-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(136, 117, 255, 0.4);
+        }
+
+        .xp-info {
+            flex: 1;
+        }
+
+        .xp-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .xp-head b {
+            font-size: 16px;
+        }
+
+        .xp-head span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .bar-track {
+            height: 10px;
+            background: var(--surface2);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .xp-next {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Daily Missions */
+        .mission-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--surface2);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mission-item.completed {
+            background: rgba(47, 194, 173, 0.1);
+            border: 1px solid var(--success);
+        }
+
+        .mission-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mission-item.completed .mission-checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .mission-info {
+            flex: 1;
+        }
+
+        .mission-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .mission-item.completed .mission-name {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .mission-reward {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Combo Multiplier */
+        .combo-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(136, 117, 255, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(136, 117, 255, 0); }
+        }
+
+        .combo-icon {
+            font-size: 16px;
+        }
+
+        /* Achievement Badges */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .achievement-badge {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            background: var(--surface2);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .achievement-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .achievement-badge.unlocked {
+            border: 2px solid;
+        }
+
+        .achievement-badge.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .badge-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .badge-name {
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .badge-rarity {
+            font-size: 8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* Rarity colors */
+        .rarity-common { border-color: #9d97c7; }
+        .rarity-rare { border-color: #4ad0e0; }
+        .rarity-epic { border-color: #a855f7; }
+        .rarity-legendary { border-color: #f59e0b; }
+
+        .text-common { color: #9d97c7; }
+        .text-rare { color: #4ad0e0; }
+        .text-epic { color: #a855f7; }
+        .text-legendary { color: #f59e0b; }
+
+        /* Level Rewards */
+        .level-reward-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--surface2);
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        .level-reward-item.unlocked {
+            background: rgba(47, 194, 173, 0.1);
+            border: 1px solid var(--success);
+        }
+
+        .level-reward-item.locked {
+            opacity: 0.6;
+        }
+
+        .level-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .level-reward-item.unlocked .level-badge {
+            background: var(--success);
+        }
+
+        .reward-info {
+            flex: 1;
+        }
+
+        .reward-name {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .reward-desc {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Stats improvements */
+        .stats-enhanced {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .stat-box {
+            background: var(--surface2);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .streak-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .streak-fire {
+            font-size: 20px;
+            animation: fireGlow 1s infinite;
+        }
+
+        @keyframes fireGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px #f59e0b); }
+            50% { filter: drop-shadow(0 0 15px #ef4444); }
+        }
+
+        .streak-count {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--warning);
+        }
+
+        /* XP Gain Animation */
+        .xp-gain-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            padding: 20px 30px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 800;
+            z-index: 1000;
+            animation: xpGain 0.6s ease-out;
+            box-shadow: 0 10px 40px rgba(136, 117, 255, 0.5);
+        }
+
+        @keyframes xpGain {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+
+        .demo-note {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--warning);
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Exemplo de Gamificação Melhorada</h1>
+        
+        <div class="demo-note">
+            Este é um exemplo visual de como as melhorias de gamificação poderiam 
+            aparecer no diares. As funcionalidades são demonstrativas e mostram 
+            o potencial de engajamento.
+        </div>
+
+        <!-- Enhanced XP Panel -->
+        <div class="xp-panel">
+            <div class="xp-top">
+                <div class="xp-level-badge">12</div>
+                <div class="xp-info">
+                    <div class="xp-head">
+                        <b>Nível 12</b>
+                        <span>1,450 XP</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar" style="width: 65%"></div>
+                    </div>
+                    <div class="xp-next">350 XP para o nível 13</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Combo Multiplier Display -->
+        <div class="combo-display">
+            <span class="combo-icon">🔥</span>
+            <span>Combo Ativo: 1.8x</span>
+        </div>
+
+        <!-- Daily Missions -->
+        <div class="card">
+            <h3>Missões Diárias</h3>
+            <div class="mission-item completed">
+                <div class="mission-checkbox">✓</div>
+                <div class="mission-info">
+                    <div class="mission-name">Diário do Dia</div>
+                    <div class="mission-reward">+25 XP</div>
+                </div>
+            </div>
+            <div class="mission-item completed">
+                <div class="mission-checkbox">✓</div>
+                <div class="mission-info">
+                    <div class="mission-name">Explorador de Emoções</div>
+                    <div class="mission-reward">+15 XP</div>
+                </div>
+            </div>
+            <div class="mission-item">
+                <div class="mission-checkbox"></div>
+                <div class="mission-info">
+                    <div class="mission-name">Ativo</div>
+                    <div class="mission-reward">+20 XP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Stats -->
+        <div class="card">
+            <h3>Estatísticas da Semana</h3>
+            <div class="stats-enhanced">
+                <div class="stat-box">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Dias Seguidos</div>
+                    <div class="streak-display">
+                        <span class="streak-fire">🔥</span>
+                        <span class="streak-count">7</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">4.2</div>
+                    <div class="stat-label">Média de Humor</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">XP Ganho</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Completude</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Badges -->
+        <div class="card">
+            <h3>Conquistas Recentes</h3>
+            <div class="achievement-grid">
+                <div class="achievement-badge unlocked rarity-epic">
+                    <div class="badge-icon">🎭</div>
+                    <div class="badge-name">Mestre das Emoções</div>
+                    <div class="badge-rarity text-epic">Épico</div>
+                </div>
+                <div class="achievement-badge unlocked rarity-rare">
+                    <div class="badge-icon">🌅</div>
+                    <div class="badge-name">Madrugador</div>
+                    <div class="badge-rarity text-rare">Raro</div>
+                </div>
+                <div class="achievement-badge unlocked rarity-common">
+                    <div class="badge-icon">⚔️</div>
+                    <div class="badge-name">Guerreiro da Semana</div>
+                    <div class="badge-rarity text-common">Comum</div>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">🦉</div>
+                    <div class="badge-name">Noturno</div>
+                    <div class="badge-rarity text-rare">Raro</div>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">🏆</div>
+                    <div class="badge-name">Lenda do Diário</div>
+                    <div class="badge-rarity text-legendary">Lendário</div>
+                </div>
+                <div class="achievement-badge locked">
+                    <div class="badge-icon">⭐</div>
+                    <div class="badge-name">Ano Perfeito</div>
+                    <div class="badge-rarity text-legendary">Lendário</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Rewards -->
+        <div class="card">
+            <h3>Recompensas de Nível</h3>
+            <div class="level-reward-item unlocked">
+                <div class="level-badge">5</div>
+                <div class="reward-info">
+                    <div class="reward-name">Insights de Atividades</div>
+                    <div class="reward-desc">Veja quais atividades mais impactam seu humor</div>
+                </div>
+            </div>
+            <div class="level-reward-item">
+                <div class="level-badge">8</div>
+                <div class="reward-info">
+                    <div class="reward-name">Padrões de Humor</div>
+                    <div class="reward-desc">Análise de padrões semanais de humor</div>
+                </div>
+            </div>
+            <div class="level-reward-item locked">
+                <div class="level-badge">10</div>
+                <div class="reward-info">
+                    <div class="reward-name">Backup Personalizado</div>
+                    <div class="reward-desc">Agende backups automáticos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="card">
+            <h3>Progresso Mensal</h3>
+            <div class="bar-track" style="height: 8px; margin-bottom: 8px;">
+                <div class="bar" style="width: 85%; background: linear-gradient(90deg, var(--success), var(--accent));"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--muted);">
+                <span>25 de 30 dias</span>
+                <span>83% completado</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Título Atual</h3>
+            <div style="text-align: center; padding: 12px; background: var(--surface2); border-radius: 12px;">
+                <div style="font-size: 24px; margin-bottom: 8px;">🎖️</div>
+                <div style="font-weight: 800; font-size: 16px;">Mestre do Humor</div>
+                <div style="font-size: 11px; color: var(--muted);">Nível 12</div>
+            </div>
+        </div>
+
+        <div class="demo-note" style="background: rgba(47, 194, 173, 0.1); border-color: var(--success); color: var(--success);">
+            <strong>Próximo objetivo:</strong> Complete 3 missões diárias para ganhar +50 XP bônus!
+        </div>
+    </div>
+
+    <script>
+        // Demo: Show XP gain animation
+        function showXpGain() {
+            const popup = document.createElement('div');
+            popup.className = 'xp-gain-popup';
+            popup.textContent = '+45 XP';
+            document.body.appendChild(popup);
+            
+            setTimeout(() => {
+                popup.remove();
+            }, 600);
+        }
+
+        // Demo: Toggle mission completion
+        document.querySelectorAll('.mission-item:not(.completed)').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.add('completed');
+                this.querySelector('.mission-checkbox').textContent = '✓';
+                showXpGain();
+            });
+        });
+
+        // Demo: Show XP gain on page load
+        setTimeout(showXpGain, 1000);
+    </script>
+</body>
+</html>

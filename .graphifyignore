@@ -1,0 +1,7 @@
+.visual-tests/
+.graphify_*
+visual-report/
+graphify-out/
+android/.gradle/
+android/app/build/
+tools/cert/

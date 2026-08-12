@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="barra">#181D27</color>
+    <color name="fundo">#10131A</color>
+    <color name="icone_fundo">#4E4B9C</color>
+    <string name="app_name">diares</string>
+    <style name="Theme.Diares" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:navigationBarColor">@color/barra</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

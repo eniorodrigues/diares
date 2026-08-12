@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.diares.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.diares.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            // Sem ofuscação: o app é só uma WebView com os arquivos locais.
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Alinha as variantes do stdlib do Kotlin. Sem isso, dependências transitivas
+    // trazem kotlin-stdlib 1.8.22 junto com kotlin-stdlib-jdk7/jdk8 1.6.21; como
+    // o Kotlin 1.8 unificou essas classes no stdlib, o build falha em
+    // checkDebugDuplicateClasses. O BOM força todas para a mesma versão.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

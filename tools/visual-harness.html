@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>diares — inspeção visual</title>
+    <style>
+      html, body, iframe { width: 100%; height: 100%; margin: 0; border: 0; }
+      body { overflow: hidden; background: #10131a; }
+      iframe { display: block; }
+    </style>
+  </head>
+  <body>
+    <iframe id="appFrame" src="../index.html" title="Prévia automatizada do diares"></iframe>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+      const state = params.get('state') || 'home';
+      const frame = document.querySelector('#appFrame');
+      const viewportWidth = Math.max(320, Number(params.get('width')) || innerWidth);
+      const viewportHeight = Math.max(568, Number(params.get('height')) || innerHeight);
+      frame.style.width = `${viewportWidth}px`;
+      frame.style.height = `${viewportHeight}px`;
+
+      frame.addEventListener('load', () => {
+        setTimeout(() => {
+          const app = frame.contentWindow;
+          app.localStorage.setItem('diares.theme', theme);
+          app.applyThemePreference?.(theme, { persist: true, animate: false });
+
+          if (state === 'more') app.switchTab?.('more');
+          if (state === 'entry' || state === 'entry-selected') {
+            app.openEditor?.();
+            if (state === 'entry-selected') {
+              app.document.querySelector('#moodRow .mood-btn')?.click();
+            }
+          }
+
+          setTimeout(() => {
+            app.document.querySelector('#editor .ed-scroll')?.scrollTo(0, 0);
+            app.scrollTo(0, 0);
+            window.scrollTo(0, 0);
+            document.documentElement.dataset.ready = 'true';
+          }, 120);
+        }, 180);
+      }, { once: true });
+    </script>
+  </body>
+</html>

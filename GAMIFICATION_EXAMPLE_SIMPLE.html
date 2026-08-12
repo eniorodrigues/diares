@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo Gamificação diares</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .demo-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 { color: #333; border-bottom: 2px solid #8875ff; padding-bottom: 10px; }
+        .feature { margin: 15px 0; padding: 10px; background: #f9f9f9; border-left: 4px solid #8875ff; }
+        .code { background: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 4px; overflow-x: auto; font-family: monospace; font-size: 12px; }
+        .before-after { display: flex; gap: 20px; margin: 15px 0; }
+        .before, .after { flex: 1; padding: 10px; border-radius: 4px; }
+        .before { background: #fee; border: 1px solid #fcc; }
+        .after { background: #efe; border: 1px solid #cfc; }
+        .highlight { color: #8875ff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🎮 Proposta de Gamificação - diares</h1>
+    
+    <div class="demo-container">
+        <h2>📊 Visão Geral</h2>
+        <p>O diares já possui um bom sistema de gamificação básico com XP, níveis, conquistas e metas. Esta proposta visa tornar a experiência mais envolvente e motivadora.</p>
+        
+        <div class="feature">
+            <h3>🎯 Sistema Atual vs Proposto</h3>
+            <div class="before-after">
+                <div class="before">
+                    <strong>Antes:</strong>
+                    <ul>
+                        <li>XP básico por entrada</li>
+                        <li>10 conquistas simples</li>
+                        <li>Metas semanais básicas</li>
+                        <li>Contagem de streak</li>
+                    </ul>
+                </div>
+                <div class="after">
+                    <strong>Depois:</strong>
+                    <ul>
+                        <li>XP com multiplicadores de combo</li>
+                        <li>Missões diárias com recompensas</li>
+                        <li>Badges visuais com rareza</li>
+                        <li>Recompensas por nível</li>
+                        <li>Feedback visual instantâneo</li>
+                        <li>Sistema de títulos e perks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>🚀 Principais Melhorias</h2>
+        
+        <div class="feature">
+            <h3>1. Missões Diárias</h3>
+            <p>3 missões que resetam diariamente, oferecendo objetivos claros e recompensas imediatas:</p>
+            <ul>
+                <li>📝 <strong>Diário do Dia:</strong> Registre pelo menos uma entrada (+25 XP)</li>
+                <li>🎭 <strong>Explorador de Emoções:</strong> Use humor diferente de ontem (+15 XP)</li>
+                <li>🏃 <strong>Ativo:</strong> Registre 2+ atividades (+20 XP)</li>
+            </ul>
+            <div class="code">
+function checkDailyMissions(entry) {
+  const today = todayISO();
+  const missionKey = `diares.dailyMissions.${today}`;
+  let dailyProgress = readJSON(missionKey, { completed: [], totalXp: 0 });
+  
+  for (const mission of DAILY_MISSIONS) {
+    if (dailyProgress.completed.includes(mission.id)) continue;
+    
+    if (mission.check(entry)) {
+      dailyProgress.completed.push(mission.id);
+      dailyProgress.totalXp += mission.xpReward;
+      state.totalXp += mission.xpReward;
+      save.totalXp();
+      
+      toast(`Missão completada: ${mission.name} (+${mission.xpReward} XP)`);
+    }
+  }
+  
+  localStorage.setItem(missionKey, JSON.stringify(dailyProgress));
+}
+            </div>
+        </div>
+
+        <div class="feature">
+            <h3>2. Sistema de Combos e Multiplicadores</h3>
+            <p>Recompensa consistência com multiplicadores de XP:</p>
+            <ul>
+                <li>🔥 <strong>Streak bonus:</strong> +10% (3 dias), +20% (7 dias), +30% (30 dias)</li>
+                <li>⏰ <strong>Consistência de horário:</strong> +15% (registrar em horário similar)</li>
+                <li>📅 <strong>Fim de semana:</strong> +10% (consistência nos fins de semana)</li>
+            </ul>
+            <p><em>Máximo de 2.0x multiplicador para manter equilíbrio.</em></p>
+        </div>
+
+        <div class="feature">
+            <h3>3. Badges Visuais com Rareza</h3>
+            <p>Sistema de conquistas visualmente atraente:</p>
+            <ul>
+                <li>⚪ <strong>Comum:</strong> Conquistas básicas (cor: #9d97c7)</li>
+                <li>🔵 <strong>Raro:</strong> Desafios moderados (cor: #4ad0e0)</li>
+                <li>🟣 <strong>Épico:</strong> Desafios difíceis (cor: #a855f7)</li>
+                <li>🟡 <strong>Lendário:</strong> Conquistas excepcionais (cor: #f59e0b)</li>
+            </ul>
+            <p>Novas conquistas propostas:</p>
+            <ul>
+                <li>🌅 <strong>Madrugador:</strong> 10 entradas antes das 7h</li>
+                <li>🦉 <strong>Noturno:</strong> 10 entradas depois das 22h</li>
+                <li>🎭 <strong>Mestre das Emoções:</strong> Use todos os 5 níveis na mesma semana</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>4. Recompensas por Nível</h3>
+            <p>Desbloqueio de funcionalidades conforme progride:</p>
+            <ul>
+                <li>🎨 <strong>Nível 3:</strong> Temas básicos adicionais</li>
+                <li>📊 <strong>Nível 5:</strong> Insights de atividades</li>
+                <li>📈 <strong>Nível 8:</strong> Padrões de humor</li>
+                <li>💾 <strong>Nível 10:</strong> Backup personalizado</li>
+                <li>📉 <strong>Nível 15:</strong> Estatísticas avançadas</li>
+                <li>📤 <strong>Nível 20:</strong> Exportação avançada</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>5. Feedback Visual Instantâneo</h3>
+            <p>Animações e efeitos para tornar a gamificação mais satisfatória:</p>
+            <ul>
+                <li>✨ <strong>Animação de XP ganho:</strong> Efeito de popup quando ganha XP</li>
+                <li>🎉 <strong>Desbloqueio de conquistas:</strong> Animação com partículas</li>
+                <li>🔥 <strong>Combo ativo:</strong> Display visual de multiplicador ativo</li>
+                <li>📊 <strong>Progress bars animadas:</strong> Transições suaves</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>6. Sistema de Títulos</h3>
+            <p>Títulos exclusivos por nível:</p>
+            <ul>
+                <li>Nível 1: Iniciante</li>
+                <li>Nível 5: Diarista Dedicado</li>
+                <li>Nível 10: Mestre do Humor</li>
+                <li>Nível 15: Sábio das Emoções</li>
+                <li>Nível 20: Lenda do Diário</li>
+                <li>Nível 25: Guardião da Memória</li>
+                <li>Nível 30: Imortal das Emoções</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>📅 Roadmap de Implementação</h2>
+        
+        <div class="feature">
+            <h3>Fase 1 (Semanas 1-2) - Prioridade Alta</h3>
+            <ul>
+                <li>✅ Sistema de missões diárias</li>
+                <li>✅ Sistema de multiplicadores de XP</li>
+                <li>✅ Feedback visual básico</li>
+            </ul>
+            <p><em>Impacto imediato no engajamento diário.</em></p>
+        </div>
+
+        <div class="feature">
+            <h3>Fase 2 (Semanas 3-4) - Prioridade Média</h3>
+            <ul>
+                <li>✅ Sistema de níveis com recompensas</li>
+                <li>✅ Badges visuais melhorados</li>
+                <li>✅ Animações avançadas</li>
+            </ul>
+            <p><em>Aumenta o senso de progressão a longo prazo.</em></p>
+        </div>
+
+        <div class="feature">
+            <h3>Fase 3 (Semanas 5-6) - Prioridade Baixa</h3>
+            <ul>
+                <li>✅ Sistema de completismo</li>
+                <li>✅ Eventos sazonais</li>
+                <li>✅ Personalização por nível</li>
+            </ul>
+            <p><em>Adiciona profundidade e variedade à experiência.</em></p>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>💡 Considerações Importantes</h2>
+        
+        <div class="feature">
+            <h3>Performance</h3>
+            <ul>
+                <li>Manter cálculos de gamificação leves</li>
+                <li>Cache de resultados de streak</li>
+                <li>Lazy loading de animações</li>
+                <li>LocalStorage otimizado</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>Experiência do Usuário</h3>
+            <ul>
+                <li>Não sobrecarregar com notificações</li>
+                <li>Manter foco no diário, não na gamificação</li>
+                <li>Opção de desabilitar elementos de gamificação</li>
+                <li>Progresso visível mas não intrusivo</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>Equilíbrio</h3>
+            <ul>
+                <li>Limitar multiplicador máximo (2.0x)</li>
+                <li>Progressão de nível baseada em √(XP/100) para curva suave</li>
+                <li>Recompensas proporcionais ao esforço</li>
+                <li>Evitar "grind" excessivo</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>🎨 Exemplo Visual</h2>
+        <p>Abra o arquivo <code>GAMIFICATION_EXAMPLE.html</code> para ver uma demonstração visual interativa das melhorias propostas.</p>
+        
+        <div class="feature">
+            <h3>Como Testar</h3>
+            <ol>
+                <li>Abra <code>GAMIFICATION_EXAMPLE.html</code> no navegador</li>
+                <li>Clique nas missões não completadas para ver a animação</li>
+                <li>Observe as animações de XP e badges</li>
+                <li>Veja o sistema de rareza visual</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>📈 Impacto Esperado</h2>
+        
+        <div class="feature">
+            <h3>Métricas de Engajamento</h3>
+            <ul>
+                <li>📈 <strong>Retenção diária:</strong> +30-40% esperado com missões diárias</li>
+                <li>🔥 <strong>Streak médio:</strong> Aumento de 5 para 12 dias</li>
+                <li>⭐ <strong>Conquistas desbloqueadas:</strong> +50% de conquistas ativas</li>
+                <li>🎯 <strong>Metas cumpridas:</strong> +25% de metas semanais completas</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>Feedback do Usuário</h3>
+            <ul>
+                <li>😊 <strong>Satisfação:</strong> Melhora no senso de progresso</li>
+                <li>🎮 <strong>Divertimento:</strong> Elementos lúdicos aumentam prazer</li>
+                <li>🏆 <strong>Realização:</strong> Badges e títulos dão senso de conquista</li>
+                <li>📱 <strong>Frequência:</strong> Missões diárias incentivam hábito</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="demo-container">
+        <h2>🔧 Implementação Técnica</h2>
+        
+        <div class="feature">
+            <h3>Arquivos a Modificar</h3>
+            <ul>
+                <li><strong>app.js:</strong> Adicionar sistemas de missões, multiplicadores, badges</li>
+                <li><strong>style.css:</strong> Adicionar animações e estilos de gamificação</li>
+                <li><strong>index.html:</strong> Adicionar elementos de UI para missões e badges</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>Compatibilidade</h3>
+            <ul>
+                <li>✅ Totalmente compatível com sistema atual</li>
+                <li>✅ Não quebra dados existentes</li>
+                <li>✅ Pode ser implementado gradualmente</li>
+                <li>✅ Opcional para usuários que preferem simplicidade</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; padding: 20px; background: #8875ff; color: white; border-radius: 8px;">
+        <h2>🚀 Próximos Passos</h2>
+        <p>Esta proposta pode transformar o diares em uma experiência de gamificação moderna e envolvente, mantendo a simplicidade e foco no bem-estar emocional que é o coração do aplicativo.</p>
+        <p><strong>Recomendação:</strong> Começar pela Fase 1 (missões diárias) para impacto imediato no engajamento.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+﻿{
+    "generatedAt":  "2026-08-11T02:11:07.1323255-03:00",
+    "browser":  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "baseUrl":  "http://127.0.0.1:55583",
+    "captures":  [
+                     {
+                         "name":  "home-light-500",
+                         "theme":  "light",
+                         "state":  "home",
+                         "viewport":  "500x1000",
+                         "file":  "C:\\Users\\enior\\Downloads\\diares\\visual-report\\home-light-500.png"
+                     },
+                     {
+                         "name":  "home-dark-500",
+                         "theme":  "dark",
+                         "state":  "home",
+                         "viewport":  "500x1000",
+                         "file":  "C:\\Users\\enior\\Downloads\\diares\\visual-report\\home-dark-500.png"
+                     },
+                     {
+                         "name":  "more-light-500",
+                         "theme":  "light",
+                         "state":  "more",
+                         "viewport":  "500x1000",
+                         "file":  "C:\\Users\\enior\\Downloads\\diares\\visual-report\\more-light-500.png"
+                     },
+                     {
+                         "name":  "more-dark-500",
+                         "theme":  "dark",
+                         "state":  "more",
+                         "viewport":  "500x1000",
+                         "file":  "C:\\Users\\enior\\Downloads\\diares\\visual-report\\more-dark-500.png"
+                     },
+                     {
+                         "name":  "entry-light-500",
+                         "theme":  "light",
+                         "state":  "entry",
+                         "viewport":  "500x1000",
+                         "file":  "C:\\Users\\enior\\Downloads\\diares\\visual-report\\entry-light-500.png"
+                     },
+                     {
+                         "name":  "entry-dark-360",
+                         "theme":  "dark",
+                         "state":  "entry",
+                         "viewport":  "360x780",
+                         "file":  "C:\\Users\\enior\\Downloads\\diares\\visual-report\\entry-dark-360.png"
+                     },
+                     {
+                         "name":  "entry-selected-dark-360",
+                         "theme":  "dark",
+                         "state":  "entry-selected",
+                         "viewport":  "360x780",
+                         "file":  "C:\\Users\\enior\\Downloads\\diares\\visual-report\\entry-selected-dark-360.png"
+                     }
+                 ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "diares",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["tools/servidor.py", "8123"],
+      "port": 8123
+    }
+  ]
+}

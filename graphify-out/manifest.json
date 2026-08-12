@@ -1,0 +1,190 @@
+{
+  "C:\\Users\\enior\\Downloads\\diares\\app.js": {
+    "mtime": 1786423984.485399,
+    "hash": "d555eb4b7dadc3eba2eac1a58d073ead"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\sw.js": {
+    "mtime": 1786423348.7858424,
+    "hash": "38444f31e1beccbd2599f6aaa819bffa"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\build.gradle": {
+    "mtime": 1785894762.8306572,
+    "hash": "fe17d36fa79fcb3bef5d3be7014680e1"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\gradlew": {
+    "mtime": 1785950042.914379,
+    "hash": "780b1d3e23a3b82154795f73df943a14"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\settings.gradle": {
+    "mtime": 1785894761.9440625,
+    "hash": "443168e674fb381be1557961107accfa"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\build.gradle": {
+    "mtime": 1785984166.8926165,
+    "hash": "db7b634df91007d19414e0f62c0202f8"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\app.js": {
+    "mtime": 1786423984.485399,
+    "hash": "d555eb4b7dadc3eba2eac1a58d073ead"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\sw.js": {
+    "mtime": 1786423348.7858424,
+    "hash": "38444f31e1beccbd2599f6aaa819bffa"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\java\\com\\diares\\app\\MainActivity.java": {
+    "mtime": 1785894802.0011425,
+    "hash": "98e6321798bacfe61c4a1ba464407f28"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\tools\\gerar-icones.py": {
+    "mtime": 1786422458.7880087,
+    "hash": "4f8b42e195d004069fa779e2995ed91e"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\tools\\inspecionar-visual.ps1": {
+    "mtime": 1786424652.9329028,
+    "hash": "ec0aa8e9ae4165ea5f5614ae627fcf9e"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\tools\\preparar-apk.py": {
+    "mtime": 1785985747.6418037,
+    "hash": "be343bf6b3933fffd7c0a02649f2c65a"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\tools\\servidor.py": {
+    "mtime": 1786420942.6782296,
+    "hash": "0bbbdb717ff74b6d6f383c76a1b6fd87"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\GAMIFICATION_EXAMPLE.html": {
+    "mtime": 1786333369.4076567,
+    "hash": "8428c0f5230739cce049e1f73b215164"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\GAMIFICATION_EXAMPLE_SIMPLE.html": {
+    "mtime": 1786333590.8536315,
+    "hash": "8e336692ef605620b12e000c166efb93"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\GAMIFICATION_PROPOSAL.md": {
+    "mtime": 1786333343.5548265,
+    "hash": "9ba7f9dd8abfcc4d0f6de3396efceb83"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\index.html": {
+    "mtime": 1786423870.2221286,
+    "hash": "8787ecdfd8cb1d183d70553f2164bd49"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\README.md": {
+    "mtime": 1786424563.899541,
+    "hash": "d0e188c815376d538e3eb525c8e3349e"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\index.html": {
+    "mtime": 1786423870.2221286,
+    "hash": "8787ecdfd8cb1d183d70553f2164bd49"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\tools\\visual-harness.html": {
+    "mtime": 1786425054.403589,
+    "hash": "05e09f4e6f03f8d1a6d0428ff8bbe964"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\icons\\apple-touch-icon.png": {
+    "mtime": 1786422472.969341,
+    "hash": "fc503227806c00d6ea7848a3ffd198e1"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\icons\\icon-1024.png": {
+    "mtime": 1786422473.4681222,
+    "hash": "15b69385a1a909d1092d4a7f680ec917"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\icons\\icon-192.png": {
+    "mtime": 1786422472.6618083,
+    "hash": "3f5e4c3e4bb5c39ba400702c004f80c7"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\icons\\icon-512.png": {
+    "mtime": 1786422472.7959063,
+    "hash": "4a9e0926863932387bcdf1d871706a46"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\icons\\icon-maskable-192.png": {
+    "mtime": 1786422472.8170013,
+    "hash": "1caf6709065c40c712e8b8a665e7fb88"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\assets\\www\\icons\\icon-maskable-512.png": {
+    "mtime": 1786422472.9477537,
+    "hash": "ad60ab707af54f98ac3ca81ea63da0c0"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png": {
+    "mtime": 1786424071.2671425,
+    "hash": "3102abb595203d06b94cab76bf211dfa"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_foreground.png": {
+    "mtime": 1786424071.2889047,
+    "hash": "c8f060ad2fdac61273ff7d1007e004ed"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher_round.png": {
+    "mtime": 1786424071.2741477,
+    "hash": "cedb528abc622a44c8d71aeed74fb970"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png": {
+    "mtime": 1786424071.250039,
+    "hash": "1bcaf14bb084fffd6ced1dc79592dc5d"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_foreground.png": {
+    "mtime": 1786424071.2601173,
+    "hash": "f28f86f4f815b896fff8b2aedb4c4e13"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher_round.png": {
+    "mtime": 1786424071.2540557,
+    "hash": "944319cf33fd04c16b016fd2eee84dbf"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png": {
+    "mtime": 1786424071.298938,
+    "hash": "34ba5b8397757ca428d7bef3e2374e68"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_foreground.png": {
+    "mtime": 1786424071.324498,
+    "hash": "fc57aa69179afa918ae703af47c5eaf9"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher_round.png": {
+    "mtime": 1786424071.3074672,
+    "hash": "9a89975f37a94ccee14e729f76a723c7"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png": {
+    "mtime": 1786424071.341863,
+    "hash": "eb29080031049f3ee83171dced2fbb06"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_foreground.png": {
+    "mtime": 1786424071.3929927,
+    "hash": "5963868e34773ff7336334791b680316"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher_round.png": {
+    "mtime": 1786424071.3609004,
+    "hash": "a6e20685e22f3bad30f6c40ec6e6dbad"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png": {
+    "mtime": 1786424071.4186156,
+    "hash": "3f5e4c3e4bb5c39ba400702c004f80c7"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_foreground.png": {
+    "mtime": 1786424071.5004911,
+    "hash": "9e5e08f4b81f70a8acc60b7a0d7dca5e"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher_round.png": {
+    "mtime": 1786424071.4458995,
+    "hash": "1bf36d5c75bbbf96370aeb57aec168ee"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\icons\\apple-touch-icon.png": {
+    "mtime": 1786422472.969341,
+    "hash": "fc503227806c00d6ea7848a3ffd198e1"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\icons\\icon-1024.png": {
+    "mtime": 1786422473.4681222,
+    "hash": "15b69385a1a909d1092d4a7f680ec917"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\icons\\icon-192.png": {
+    "mtime": 1786422472.6618083,
+    "hash": "3f5e4c3e4bb5c39ba400702c004f80c7"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\icons\\icon-512.png": {
+    "mtime": 1786422472.7959063,
+    "hash": "4a9e0926863932387bcdf1d871706a46"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\icons\\icon-maskable-192.png": {
+    "mtime": 1786422472.8170013,
+    "hash": "1caf6709065c40c712e8b8a665e7fb88"
+  },
+  "C:\\Users\\enior\\Downloads\\diares\\icons\\icon-maskable-512.png": {
+    "mtime": 1786422472.9477537,
+    "hash": "ad60ab707af54f98ac3ca81ea63da0c0"
+  }
+}
