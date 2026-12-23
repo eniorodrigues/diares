@@ -1,0 +1,5 @@
+# Perfis de navegador e capturas criados por testes automáticos
+.visual-tests/
+
+# Certificado e chave que tools/servidor.py --https gera em cada computador
+tools/cert/
